@@ -1,0 +1,81 @@
+DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sugar & Sprinkles</title>
+<style>
+:root{--pink:#f5a6bd;--dark:#563c46;--cream:#fffaf5;--soft:#ffe7ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--dark);font-family:Arial,sans-serif}
+header{background:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 2px 12px #0000000c}
+.logo{font-size:25px;font-weight:bold;color:#d96f91}
+nav a{color:var(--dark);text-decoration:none;margin:0 9px;font-weight:bold}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(120deg,#ffe2eb,#fff3df)}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 12px}
+.hero p{font-size:18px}
+.search{display:flex;max-width:650px;margin:25px auto 0;gap:8px}
+.search input{flex:1;min-width:0;padding:16px;border:2px solid #f3c3d1;border-radius:30px;font-size:16px}
+button{border:0;background:#d96f91;color:white;border-radius:25px;padding:13px 22px;font-weight:bold;cursor:pointer}
+button:hover{background:#bd5578}
+main{max-width:1150px;margin:35px auto;padding:0 20px}
+h2{font-size:28px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.categories button{background:white;color:#9b536c;border:1px solid #f2c4d1}
+.categories button.active,.categories button:hover{background:#d96f91;color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.product{background:white;border-radius:18px;overflow:hidden;box-shadow:0 4px 15px #0000000b;text-align:center;padding-bottom:18px}
+.art{height:135px;background:#fff0f4;display:grid;place-items:center;font-size:65px}
+.product h3{margin:13px 8px 5px}
+.product p{color:#927b82;font-size:14px;margin:5px 10px 13px}
+.product button{padding:10px 17px}
+.empty{text-align:center;padding:35px;background:white;border-radius:16px;grid-column:1/-1}
+.banner{margin:45px 0;background:#ffe7ee;border-radius:22px;padding:35px;text-align:center}
+footer{text-align:center;padding:30px;background:#fff0f4;margin-top:50px}
+@media(max-width:600px){header{justify-content:center}nav{width:100%;text-align:center}.search{flex-direction:column}.search button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🍓 Sugar & Sprinkles</div>
+<nav><a href="#home">Home</a><a href="#shop">Explore</a><a href="#bakers">For Bakers</a></nav>
+</header>
+<section class="hero" id="home">
+<h1>A little sweetness goes a long way 🍰</h1>
+<p>Discover delicious homemade treats from bakers near you.</p>
+<div class="search"><input id="search" placeholder="Search anything... challah, bagels, cookies..." aria-label="Search baked goods"><button onclick="searchItems()">Search</button></div>
+</section>
+<main id="shop">
+<h2>Explore baked goods 🧁</h2>
+<p>Find your next favorite treat.</p>
+<div class="categories" id="categories"></div>
+<div class="products" id="products"></div>
+<section class="banner" id="bakers">
+<h2>Are you a baker? 💗</h2>
+<p>Share your creations and help make Sugar & Sprinkles sweeter.</p>
+<button onclick="alert('Baker sign-ups are coming soon! Stay tuned.')">I'm a Baker</button>
+</section>
+</main>
+<footer>🍓 Sugar & Sprinkles · Made with a little extra sweetness.</footer>
+<script>
+const items=[
+["Challah Bread","Bread & Bagels","🍞"],["Plain Bagel","Bread & Bagels","🥯"],["Everything Bagel","Bread & Bagels","🥯"],["Sesame Bagel","Bread & Bagels","🥯"],["Cinnamon Raisin Bagel","Bread & Bagels","🥯"],["Blueberry Bagel","Bread & Bagels","🫐"],["Sourdough Bread","Bread & Bagels","🍞"],["Baguette","Bread & Bagels","🥖"],["Brioche","Bread & Bagels","🍞"],["Rye Bread","Bread & Bagels","🍞"],["Whole Wheat Bread","Bread & Bagels","🍞"],["White Bread","Bread & Bagels","🍞"],["Garlic Bread","Bread & Bagels","🥖"],["Pita Bread","Bread & Bagels","🫓"],["Naan","Bread & Bagels","🫓"],["Focaccia","Bread & Bagels","🍞"],["Ciabatta","Bread & Bagels","🥖"],["Pretzels","Bread & Bagels","🥨"],["English Muffins","Bread & Bagels","🍞"],["Banana Bread","Bread & Bagels","🍌"],["Zucchini Bread","Bread & Bagels","🍞"],["Cornbread","Bread & Bagels","🌽"],["Dinner Rolls","Bread & Bagels","🍞"],["Hawaiian Rolls","Bread & Bagels","🍞"],["Cinnamon Swirl Bread","Bread & Bagels","🍞"],["Multigrain Bread","Bread & Bagels","🍞"],["Gluten-Free Bread","Bread & Bagels","🍞"],
+["Chocolate Chip Cookies","Cookies","🍪"],["Sugar Cookies","Cookies","🍪"],["Brownies","Chocolate","🍫"],["Chocolate Cake","Cakes & Cupcakes","🎂"],["Vanilla Cupcakes","Cakes & Cupcakes","🧁"],["Strawberry Cake","Cakes & Cupcakes","🍓"],["Blueberry Muffins","Muffins & Pastries","🫐"],["Croissants","Muffins & Pastries","🥐"],["Cinnamon Rolls","Muffins & Pastries","🍥"],["Apple Pie","Pies & Tarts","🥧"],["Lemon Tart","Pies & Tarts","🍋"]
+];
+let category="All";
+const cats=["All",...new Set(items.map(x=>x[1]))];
+const catBox=document.getElementById("categories");
+cats.forEach(c=>{let b=document.createElement("button");b.textContent=c;b.className=c==="All"?"active":"";b.onclick=()=>{category=c;document.querySelectorAll(".categories button").forEach(x=>x.classList.toggle("active",x===b));render()};catBox.appendChild(b)});
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let found=items.filter(x=>(category==="All"||x[1]===category)&&x[0].toLowerCase().includes(q));
+let box=document.getElementById("products");box.innerHTML="";
+if(!found.length){box.innerHTML='<div class="empty">No treats found. Try another search! 🍓</div>';return}
+found.forEach(x=>{let card=document.createElement("article");card.className="product";card.innerHTML=`<div class="art">${x[2]}</div><h3>${x[0]}</h3><p>${x[1]}</p><button onclick="alert('Our baker marketplace is growing! Seller listings are coming soon.')">Find a Baker</button>`;box.appendChild(card)});
+}
+function searchItems(){category="All";document.querySelectorAll(".categories button").forEach(b=>b.classList.toggle("active",b.textContent==="All"));render()}
+document.getElementById("search").addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
